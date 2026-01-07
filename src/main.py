@@ -1,4 +1,4 @@
-import argparse, sqlite3
+import argparse, sqlite3, sys
 
 
 def get_connection(db_name):
@@ -42,6 +42,47 @@ def main():
     )
     args = parser.parse_args()
     init_db(args.db)
+
+    for line in sys.stdin:
+        line = line.strip()
+        if not line:
+            continue
+
+        parts = line.split()
+        command = parts[0].upper()
+
+        try:
+            if command == "LOCATION":
+                subcommand = parts[1].upper()
+                if subcommand == "REGISTER":
+                    # LOCATION REGISTER <LOCATION_ID>
+                    pass
+                elif subcommand == "UNREGISTER":
+                    # LOCATION UNREGISTER <LOCATION_ID>
+                    pass
+                else:
+                    pass
+
+            elif command == "INVENTORY":
+                subcommand = parts[1].upper()
+                if subcommand == "INCREMENT":
+                    # INVENTORY INCREMENT <LOCATION_ID> <ITEM_ID> <QUANTITY>
+                    pass
+                elif subcommand == "DECREMENT":
+                    # INVENTORY DECREMENT <LOCATION_ID> <ITEM_ID> <QUANTITY>
+                    pass
+                elif subcommand == "TRANSFER":
+                    # INVENTORY TRANSFER <SRC_LOCATION_ID> <DEST_LOCATION_ID> <ITEM_ID> <QUANTITY>
+                    pass
+                elif subcommand == "OBSERVE":
+                    # INVENTORY OBSERVE <LOCATION_ID>
+                    pass
+
+        except ValueError:
+            print("ERR: Invalid quantity format")
+        except Exception as e:
+            # Catch-all for unexpected errors to prevent crash
+            print(f"ERR: Unexpected error: {e}")
 
 
 if __name__ == "__main__":
