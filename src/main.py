@@ -87,9 +87,6 @@ def main():
         except Exception as e:
             # Catch-all for unexpected errors to prevent crash
             print(f"ERR: Unexpected error: {e}")
-            # In a real app we might want to log the stack trace to stderr
-            # import traceback
-            # traceback.print_exc(file=sys.stderr)
 
 
 if __name__ == "__main__":
